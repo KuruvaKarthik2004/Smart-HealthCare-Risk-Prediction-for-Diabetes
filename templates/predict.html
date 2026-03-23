@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1 class="text-2xl font-bold mb-6">Diabetes Risk Assessment</h1>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <form method="POST" action="/predict"
+       class="grid grid-cols-2 gap-4 bg-white p-8 rounded-xl shadow">
+     <input name="Pregnancies" placeholder="Pregnancies"
+         class="p-3 text-lg border rounded">
+     <input name="Glucose" placeholder="Glucose"
+         class="p-3 text-lg border rounded">
+     <input name="BloodPressure" placeholder="Blood Pressure"
+         class="p-3 text-lg border rounded">
+     <input name="SkinThickness" placeholder="Skin Thickness"
+         class="p-3 text-lg border rounded">
+     <input name="Insulin" placeholder="Insulin"
+         class="p-3 text-lg border rounded">
+     <input name="BMI" placeholder="BMI"
+         class="p-3 text-lg border rounded">
+     <input name="DiabetesPedigreeFunction" placeholder="DPF"
+         class="p-3 text-lg border rounded col-span-2">
+     <input name="Age" placeholder="Age"
+         class="p-3 text-lg border rounded col-span-2">
+     <button type="submit"
+          class="col-span-2 bg-indigo-600 text-white p-3 rounded-lg mt-4 hover:bg-indigo-700">
+         Predict Risk
+     </button>
+    </form>
+
+{% endblock %}

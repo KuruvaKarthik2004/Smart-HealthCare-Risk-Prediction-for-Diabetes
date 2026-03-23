@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1 class="text-3xl font-bold mb-8 text-center">Model Evaluation Metrics</h1>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+<div class="grid grid-cols-2 gap-10">
+
+    <div class="bg-white p-6 rounded-xl shadow">
+        <h2 class="text-xl font-semibold mb-4">Confusion Matrix</h2>
+        {% if confusion_matrix_plot %}
+        <img src="{{ confusion_matrix_plot }}" alt="Confusion Matrix" style="max-width: 100%; height: auto;">
+        {% else %}
+        <p class="text-gray-500">Unable to generate confusion matrix</p>
+        {% endif %}
+    </div>
+
+    <div class="bg-white p-6 rounded-xl shadow">
+        <h2 class="text-xl font-semibold mb-4">ROC Curve</h2>
+        {% if roc_curve_plot %}
+        <img src="{{ roc_curve_plot }}" alt="ROC Curve" style="max-width: 100%; height: auto;">
+        {% else %}
+        <p class="text-gray-500">Unable to generate ROC curve</p>
+        {% endif %}
+    </div>
+    <form class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <input type="text" placeholder="Search..." class="w-full p-2 border rounded">
+    <button class="bg-primary text-white px-4 py-2 rounded hover:bg-indigo-700">
+        Search
+    </button>
+</form>
+
+</div>
+
+{% endblock %}

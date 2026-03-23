@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1 class="text-4xl font-bold mb-8 text-primary">Patient Dashboard</h1>
+
+<!-- Statistics Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+    <div class="bg-white p-8 rounded-xl shadow">
+        <h2 class="text-lg font-semibold">Total Predictions</h2>
+        <p class="text-3xl font-bold">{{ total }}</p>
+    </div>
+
+    <div class="bg-white p-8 rounded-xl shadow">
+        <h2 class="text-lg font-semibold">High Risk Cases</h2>
+        <p class="text-3xl font-bold text-red-600">{{ high_risk }}</p>
+    </div>
+
+    <div class="bg-white p-8 rounded-xl shadow">
+        <h2 class="text-lg font-semibold">Average Risk %</h2>
+        <p class="text-3xl font-bold text-yellow-600">{{ avg_probability }}%</p>
+    </div>
+</div>
+
+<!-- ================= Past Predictions ================= -->
+{% if predictions %}
+<h2 class="text-2xl font-bold mb-6">Recent Predictions</h2>
+<div class="bg-white p-8 rounded-xl shadow mb-8 overflow-x-auto">
+    <table class="w-full text-left border-collapse">
+        <thead class="bg-gray-100 border-b-2 border-gray-300">
+            <tr>
+                <th class="p-4">Date</th>
+                <th class="p-4">Risk Level</th>
+                <th class="p-4">Probability</th>
+                <th class="p-4">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for pred in predictions | reverse %}
+            <tr class="border-b hover:bg-gray-50">
+                <td class="p-4">{{ pred.timestamp.strftime('%Y-%m-%d %H:%M') if pred.timestamp else 'N/A' }}</td>
+                <td class="p-4">
+                    <span class="px-3 py-1 rounded-full text-white font-semibold
+                    {% if pred.risk_level == 'High Risk' %} bg-red-600
+                    {% elif pred.risk_level == 'Moderate Risk' %} bg-yellow-600
+                    {% else %} bg-green-600
+                    {% endif %}">
+                    {{ pred.risk_level }}
+                    </span>
+                </td>
+                <td class="p-4">{{ pred.probability }}%</td>
+                <td class="p-4">
+                    <a href="/prediction/{{ pred.id }}" class="text-blue-600 hover:underline">View Details</a>
+                    <a href="/download_report/{{ pred.id }}" class="text-indigo-600 hover:underline ml-2">Download PDF</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}
+
+<!-- ================= Prediction Form ================= -->
+
+<h2 class="text-2xl font-bold mb-6">New Diabetes Risk Assessment</h2>
+
+<form action="/predict" method="POST" class="grid grid-cols-1 md:grid-cols-2 gap-6 bg-white p-8 rounded-xl shadow">
+
+    <input type="number" name="Pregnancies" placeholder="Pregnancies" required class="p-3 border rounded">
+
+    <input type="number" name="Glucose" placeholder="Glucose Level" required class="p-3 border rounded">
+
+    <input type="number" name="BloodPressure" placeholder="Blood Pressure" required class="p-3 border rounded">
+
+    <input type="number" name="SkinThickness" placeholder="Skin Thickness" required class="p-3 border rounded">
+
+    <input type="number" name="Insulin" placeholder="Insulin Level" required class="p-3 border rounded">
+
+    <input type="number" step="0.1" name="BMI" placeholder="BMI" required class="p-3 border rounded">
+
+    <input type="number" step="0.01" name="DiabetesPedigreeFunction" placeholder="Diabetes Pedigree Function" required class="p-3 border rounded">
+
+    <input type="number" name="Age" placeholder="Age" required class="p-3 border rounded">
+
+    <button type="submit" class="md:col-span-2 bg-indigo-600 text-white px-6 py-3 rounded-lg hover:bg-indigo-700">
+        Predict Risk
+    </button>
+
+</form>
+
+{% endblock %}

@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="max-w-4xl mx-auto">
+    <!-- Result Header -->
+    <div class="bg-white p-8 rounded-xl shadow mb-6 text-center">
+        <h2 class="text-3xl font-bold mb-6">Risk Assessment Result</h2>
+
+        <p class="text-xl mb-4">
+            Risk Level:
+            <span class="
+            {% if risk == 'High Risk' %} text-red-600
+            {% elif risk == 'Moderate Risk' %} text-yellow-600
+            {% else %} text-green-600
+            {% endif %}
+            font-bold text-2xl">
+            {{ risk }}
+            </span>
+        </p>
+
+        <p class="text-lg mb-4">Probability: <strong>{{ probability }}%</strong></p>
+
+        <div class="flex gap-4 justify-center flex-wrap">
+            {% if prediction_id %}
+            <a href="/download_report/{{ prediction_id }}"
+               class="bg-indigo-600 text-white px-6 py-2 rounded hover:bg-indigo-700">
+               Download PDF Report
+            </a>
+            {% endif %}
+            <a href="/dashboard" class="bg-gray-600 text-white px-6 py-2 rounded hover:bg-gray-700">
+               Back to Dashboard
+            </a>
+        </div>
+    </div>
+
+    <!-- Recommendations Section -->
+    {% if recommendations %}
+    <div class="bg-green-50 border-l-4 border-green-600 p-8 rounded-xl shadow mb-6">
+        <h3 class="text-2xl font-bold text-green-800 mb-4">
+            <span class="text-3xl">✓</span> Recommendations
+        </h3>
+        <ul class="space-y-3">
+            {% for rec in recommendations %}
+            <li class="flex items-start text-green-700">
+                <span class="text-green-600 mr-3 font-bold">•</span>
+                <span>{{ rec }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <!-- Precautions Section -->
+    {% if precautions %}
+    <div class="bg-red-50 border-l-4 border-red-600 p-8 rounded-xl shadow mb-6">
+        <h3 class="text-2xl font-bold text-red-800 mb-4">
+            <span class="text-3xl">⚠</span> Precautions & Warnings
+        </h3>
+        <ul class="space-y-3">
+            {% for precaution in precautions %}
+            <li class="flex items-start text-red-700">
+                <span class="text-red-600 mr-3 font-bold">•</span>
+                <span>{{ precaution }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <!-- SHAP Explainability Chart -->
+    <div class="bg-white p-8 rounded-xl shadow">
+        <h2 class="text-2xl font-bold mb-6 text-center">
+            Feature Impact Analysis (SHAP)
+        </h2>
+        <canvas id="shapChart"></canvas>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const shapData = {{ shap_json | safe }};
+
+// Sort by absolute impact
+shapData.sort((a, b) => Math.abs(b.impact) - Math.abs(a.impact));
+
+const labels = shapData.map(x => x.feature);
+const values = shapData.map(x => x.impact);
+
+const colors = values.map(v => v > 0 ? '#ef4444' : '#22c55e');
+
+new Chart(document.getElementById('shapChart'), {
+    type: 'bar',
+    data: {
+        labels: labels,
+        datasets: [{
+            label: 'Feature Impact',
+            data: values,
+            backgroundColor: colors
+        }]
+    },
+    options: {
+        indexAxis: 'y',
+        responsive: true,
+        animation: {
+            duration: 2000
+        },
+        plugins: {
+            tooltip: {
+                callbacks: {
+                    label: function(context) {
+                        return "Impact: " + context.raw.toFixed(4);
+                    }
+                }
+            }
+        },
+        scales: {
+            x: {
+                title: {
+                    display: true,
+                    text: 'Impact on Model Output'
+                }
+            }
+        }
+    }
+});
+</script>
+
+{% endblock %}

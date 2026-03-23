@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <title>Clinical AI Research Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#9370DB',   /* Medium Purple */
+                        accent: '#6A5ACD',    /* SlateBlue */
+                        danger: '#ef4444'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-gray-100 dark:bg-gray-900 text-black transition duration-500">
+
+<!-- Navbar -->
+<nav class="bg-white dark:bg-gray-800 shadow-md p-4 flex justify-between items-center">
+    <div class="text-xl font-bold text-primary">
+        Clinical AI Platform
+    </div>
+
+    <div class="space-x-6 flex items-center">
+        {% if current_user.is_authenticated %}
+        <a href="/dashboard" class="hover:text-primary">Dashboard</a>
+        {% if current_user.role in ["admin", "doctor"] %}
+        <a href="/model_metrics" class="hover:text-primary">Metrics</a>
+        {% endif %}
+        <a href="/logout" class="text-danger">Logout</a>
+        {% endif %}
+
+        <!-- Dark Mode Toggle -->
+        <button onclick="document.documentElement.classList.toggle('dark')"
+            class="bg-purple-200 dark:bg-purple-700 px-3 py-1 rounded text-black">
+            🌙
+        </button>
+    </div>
+</nav>
+
+<!-- Removed search form -->
+
+<div class="p-6 md:p-10">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

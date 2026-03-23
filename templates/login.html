@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="max-w-md mx-auto bg-white p-10 rounded-xl shadow">
+    <h2 class="text-3xl font-bold text-center mb-6 text-primary">Login</h2>
+
+    <form method="POST" class="space-y-6">
+        <input name="email" type="email" placeholder="Email"
+            class="w-full p-3 text-lg border rounded text-black">
+
+        <input name="password" type="password" placeholder="Password"
+            class="w-full p-3 text-lg border rounded text-black">
+
+        <button class="w-full bg-purple-500 hover:bg-purple-600 p-3 rounded-lg text-lg shadow-lg text-black">
+            Login
+        </button>
+    </form>
+
+    <div class="mt-4 text-center">
+        <p class="text-sm text-gray-700">Not registered? <a href="{{ url_for('register_view') }}" class="text-blue-600 hover:underline">Register here</a></p>
+        <a href="{{ url_for('landing_view') }}" class="inline-block mt-3 bg-gray-200 hover:bg-gray-300 text-gray-800 px-4 py-2 rounded">Go to Home</a>
+    </div>
+</div>
+
+{% endblock %}

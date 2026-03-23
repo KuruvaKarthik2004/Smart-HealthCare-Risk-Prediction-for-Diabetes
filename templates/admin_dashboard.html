@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1 class="text-3xl font-bold mb-8">Clinical Monitoring Dashboard</h1>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+<div class="grid grid-cols-3 gap-6">
+
+    <div class="bg-white p-6 rounded-xl shadow">
+        <h2>Total Users</h2>
+        <p class="text-2xl font-bold">{{ total_users }}</p>
+    </div>
+
+    <div class="bg-white p-6 rounded-xl shadow">
+        <h2>Total Predictions</h2>
+        <p class="text-2xl font-bold">{{ total_predictions }}</p>
+    </div>
+
+    <div class="bg-white p-6 rounded-xl shadow">
+        <h2>High Risk Cases</h2>
+        <p class="text-2xl font-bold text-red-600">{{ high_risk }}</p>
+    </div>
+
+</div>
+
+{% endblock %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow mt-10">
+    <h2 class="text-xl font-bold mb-4">Risk Distribution</h2>
+    <canvas id="riskChart"></canvas>
+</div>
+<form class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <input type="text" placeholder="Search..." class="w-full p-2 border rounded">
+    <button class="bg-primary text-white px-4 py-2 rounded hover:bg-indigo-700">
+        Search
+    </button>
+</form>
+<script>
+fetch('/api/risk_distribution')
+.then(response => response.json())
+.then(data => {
+
+    new Chart(document.getElementById('riskChart'), {
+        type: 'bar',
+        data: {
+            labels: ['Low', 'Moderate', 'High'],
+            datasets: [{
+                label: 'Patients',
+                data: [data.low, data.moderate, data.high],
+                backgroundColor: ['#22c55e','#facc15','#ef4444']
+            }]
+        },
+        options: {
+            responsive: true,
+            animation: {
+                duration: 1500
+            }
+        }
+    });
+});
+</script>
