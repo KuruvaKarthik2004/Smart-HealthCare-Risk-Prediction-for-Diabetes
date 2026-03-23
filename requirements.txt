@@ -1,0 +1,10 @@
+Flask>=2.0
+Flask-Login>=0.6
+Flask-SQLAlchemy>=3.0
+Werkzeug>=2.0
+numpy>=1.20
+scikit-learn>=1.0
+matplotlib>=3.5
+shap>=0.41
+reportlab>=3.6
+pandas>=1.5
