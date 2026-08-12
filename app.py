@@ -1,5 +1,6 @@
 from flask import Flask, render_template, request, redirect, url_for, send_file, jsonify
 from flask_sqlalchemy import SQLAlchemy
+from sqlalchemy.exc import IntegrityError
 from flask_login import LoginManager, UserMixin, login_user, login_required, logout_user, current_user
 from werkzeug.security import generate_password_hash, check_password_hash
 import pickle
@@ -162,22 +163,33 @@ def get_recommendations_and_precautions(risk_level, probability):
 # =========================
 @app.route("/register", methods=["GET", "POST"])
 def register_view():
+    error_message = None
     if request.method == "POST":
-        hashed_pw = generate_password_hash(request.form["password"])
+        name = request.form.get("name")
+        email = request.form.get("email")
+        password = request.form.get("password")
         role = request.form.get("role", "patient")
-        user = User(
-            name=request.form.get("name"),
-            email=request.form.get("email"),
-            password=hashed_pw,
-            role=role
-        )
-        db.session.add(user)
-        db.session.commit()
-        return redirect(url_for("login_view"))
-    return render_template("register.html")
+
+        if not name or not email or not password:
+            error_message = "Please fill in all required fields."
+        elif User.query.filter_by(email=email).first():
+            error_message = "This email is already registered. Please log in or use a different email."
+        else:
+            hashed_pw = generate_password_hash(password)
+            user = User(name=name, email=email, password=hashed_pw, role=role)
+            db.session.add(user)
+            try:
+                db.session.commit()
+                return redirect(url_for("login_view"))
+            except IntegrityError:
+                db.session.rollback()
+                error_message = "This email is already registered. Please log in or use a different email."
+
+    return render_template("register.html", error_message=error_message)
 
 @app.route("/login", methods=["GET", "POST"])
 def login_view():
+    error_message = None
     if request.method == "POST":
         email = request.form.get("email")
         password = request.form.get("password")
@@ -189,8 +201,8 @@ def login_view():
                 return redirect(url_for("admin_dashboard"))
             return redirect(url_for("dashboard"))
         else:
-            return redirect(url_for("register_view"))
-    return render_template("login.html")
+            error_message = "Invalid email or password. Please try again."
+    return render_template("login.html", error_message=error_message)
 
 @app.route("/logout")
 @login_required
@@ -271,26 +283,60 @@ else:
 @login_required
 def predict():
 
-    input_data = [
-        float(request.form['Pregnancies']),
-        float(request.form['Glucose']),
-        float(request.form['BloodPressure']),
-        float(request.form['SkinThickness']),
-        float(request.form['Insulin']),
-        float(request.form['BMI']),
-        float(request.form['DiabetesPedigreeFunction']),
-        float(request.form['Age'])
-    ]
+    gender = request.form.get('gender')
+
+    if not gender:
+        return "Gender selection is required", 400
+
+    try:
+        if gender == 'male':
+            # Male inputs: Glucose, BloodPressure, BMI, Insulin, SkinThickness, Family History, Age
+            glucose = float(request.form['glucose_male'])
+            blood_pressure = float(request.form['blood_pressure_male'])
+            bmi = float(request.form['bmi_male'])
+            insulin = float(request.form['insulin_male'])
+            skin_thickness = float(request.form['skin_thickness_male'])
+            family_history = request.form['family_history_male']
+            age = float(request.form['age_male'])
+
+            # Map to model inputs
+            pregnancies = 0.0  # Males don't have pregnancies
+            diabetes_pedigree = 0.5 if family_history == 'yes' else 0.2  # Family history mapping
+
+            input_data = [pregnancies, glucose, blood_pressure, skin_thickness, insulin, bmi, diabetes_pedigree, age]
+            feature_names = ["Pregnancies", "Glucose", "BloodPressure", "SkinThickness", "Insulin", "BMI", "Family History", "Age"]
+            feature_values = [pregnancies, glucose, blood_pressure, skin_thickness, insulin, bmi, diabetes_pedigree, age]
+
+        elif gender == 'female':
+            # Female inputs: Pregnancies, Glucose, BloodPressure, SkinThickness, Insulin, BMI, DiabetesPedigreeFunction, Age
+            pregnancies = float(request.form['pregnancies_female'])
+            glucose = float(request.form['glucose_female'])
+            blood_pressure = float(request.form['blood_pressure_female'])
+            skin_thickness = float(request.form['skin_thickness_female'])
+            insulin = float(request.form['insulin_female'])
+            bmi = float(request.form['bmi_female'])
+            diabetes_pedigree = float(request.form['diabetes_pedigree_female'])
+            age = float(request.form['age_female'])
+
+            input_data = [pregnancies, glucose, blood_pressure, skin_thickness, insulin, bmi, diabetes_pedigree, age]
+            feature_names = ["Pregnancies", "Glucose", "BloodPressure", "SkinThickness", "Insulin", "BMI", "DiabetesPedigreeFunction", "Age"]
+            feature_values = [pregnancies, glucose, blood_pressure, skin_thickness, insulin, bmi, diabetes_pedigree, age]
+
+        else:
+            return "Invalid gender selection", 400
+
+    except (KeyError, ValueError) as e:
+        return f"Missing or invalid form data: {str(e)}. Please ensure all required fields are filled.", 400
 
     input_array = np.array(input_data).reshape(1, -1)
 
     # Handle case where model is not loaded
     if model is None:
         # Generate mock prediction based on input (for demo/testing)
-        glucose = input_data[1]
-        bmi = input_data[5]
+        glucose_val = input_data[1]
+        bmi_val = input_data[5]
         # Simple heuristic: higher glucose and BMI increase risk
-        base_prob = (glucose - 70) / 50 + (bmi - 25) / 10
+        base_prob = (glucose_val - 70) / 50 + (bmi_val - 25) / 10
         probability = min(max(base_prob * 20 + 35, 10), 95)  # Clamp between 10-95%
     else:
         prediction = model.predict(input_array)[0]
@@ -320,19 +366,13 @@ def predict():
         # Mock SHAP values for demo
         shap_values = None
 
-    feature_names = [
-        "Pregnancies", "Glucose", "BloodPressure",
-        "SkinThickness", "Insulin", "BMI",
-        "DPF", "Age"
-    ]
-
     shap_data = []
 
     if shap_values is not None:
         for i in range(len(feature_names)):
             shap_data.append({
                 "feature": feature_names[i],
-                "value": input_data[i],
+                "value": feature_values[i],
                 "impact": float(shap_values[1][0][i])
             })
     else:
@@ -340,17 +380,17 @@ def predict():
         relative_impacts = [
             (glucose - 100) / 100,  # Glucose impact
             (bmi - 25) / 10,  # BMI impact
-            (input_data[2] - 70) / 50,  # BloodPressure
-            (input_data[3] - 20) / 20,  # SkinThickness
-            (input_data[4] - 80) / 200,  # Insulin
-            (input_data[5] - 25) / 10,  # BMI (duplicate for demo)
-            (input_data[6] - 0.5) / 1,  # DPF
-            (input_data[7] - 45) / 30   # Age
+            (blood_pressure - 70) / 50,  # BloodPressure
+            (skin_thickness - 20) / 20,  # SkinThickness
+            (insulin - 80) / 200,  # Insulin
+            (bmi - 25) / 10,  # BMI (duplicate for demo)
+            (diabetes_pedigree - 0.5) / 1,  # DPF
+            (age - 45) / 30   # Age
         ]
         for i, feature in enumerate(feature_names):
             shap_data.append({
                 "feature": feature,
-                "value": input_data[i],
+                "value": feature_values[i],
                 "impact": float(relative_impacts[i])
             })
 

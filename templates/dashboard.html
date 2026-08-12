@@ -63,28 +63,132 @@
 
 <h2 class="text-2xl font-bold mb-6">New Diabetes Risk Assessment</h2>
 
-<form action="/predict" method="POST" class="grid grid-cols-1 md:grid-cols-2 gap-6 bg-white p-8 rounded-xl shadow">
+<form action="/predict" method="POST" class="grid grid-cols-1 md:grid-cols-2 gap-6 bg-white p-8 rounded-xl shadow" id="dashboardPredictionForm">
 
-    <input type="number" name="Pregnancies" placeholder="Pregnancies" required class="p-3 border rounded">
+    <div class="md:col-span-2">
+        <label class="block text-sm font-medium text-gray-700 mb-2">Gender</label>
+        <select name="gender" id="dashboardGender" class="w-full p-3 border rounded" required>
+            <option value="">Select Gender</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+        </select>
+    </div>
 
-    <input type="number" name="Glucose" placeholder="Glucose Level" required class="p-3 border rounded">
+    <div id="maleDashboardFields" class="hidden md:col-span-2 space-y-4">
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Glucose Level (mg/dL)</label>
+            <input type="number" name="glucose_male" placeholder="e.g., 120" step="0.1" class="p-3 border rounded w-full" required>
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Blood Pressure (mmHg)</label>
+            <input type="number" name="blood_pressure_male" placeholder="e.g., 120" step="0.1" class="p-3 border rounded w-full" required>
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">BMI (kg/m²)</label>
+            <input type="number" name="bmi_male" placeholder="e.g., 25.5" step="0.1" class="p-3 border rounded w-full" required>
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Insulin Level (μU/mL)</label>
+            <input type="number" name="insulin_male" placeholder="e.g., 100" step="0.1" class="p-3 border rounded w-full" required>
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Skin Thickness (mm)</label>
+            <input type="number" name="skin_thickness_male" placeholder="e.g., 25" step="0.1" class="p-3 border rounded w-full" required>
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Family History of Diabetes</label>
+            <select name="family_history_male" class="p-3 border rounded w-full" required>
+                <option value="">Select</option>
+                <option value="no">No</option>
+                <option value="yes">Yes</option>
+            </select>
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Age (years)</label>
+            <input type="number" name="age_male" placeholder="e.g., 45" class="p-3 border rounded w-full" required>
+        </div>
+    </div>
 
-    <input type="number" name="BloodPressure" placeholder="Blood Pressure" required class="p-3 border rounded">
-
-    <input type="number" name="SkinThickness" placeholder="Skin Thickness" required class="p-3 border rounded">
-
-    <input type="number" name="Insulin" placeholder="Insulin Level" required class="p-3 border rounded">
-
-    <input type="number" step="0.1" name="BMI" placeholder="BMI" required class="p-3 border rounded">
-
-    <input type="number" step="0.01" name="DiabetesPedigreeFunction" placeholder="Diabetes Pedigree Function" required class="p-3 border rounded">
-
-    <input type="number" name="Age" placeholder="Age" required class="p-3 border rounded">
+    <div id="femaleDashboardFields" class="hidden md:col-span-2 space-y-4">
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Pregnancies</label>
+            <input type="number" name="pregnancies_female" placeholder="e.g., 2" class="p-3 border rounded w-full" required>
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Glucose Level (mg/dL)</label>
+            <input type="number" name="glucose_female" placeholder="e.g., 110" step="0.1" class="p-3 border rounded w-full" required>
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Blood Pressure (mmHg)</label>
+            <input type="number" name="blood_pressure_female" placeholder="e.g., 120" step="0.1" class="p-3 border rounded w-full" required>
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Skin Thickness (mm)</label>
+            <input type="number" name="skin_thickness_female" placeholder="e.g., 22" step="0.1" class="p-3 border rounded w-full" required>
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Insulin Level (μU/mL)</label>
+            <input type="number" name="insulin_female" placeholder="e.g., 90" step="0.1" class="p-3 border rounded w-full" required>
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">BMI (kg/m²)</label>
+            <input type="number" name="bmi_female" placeholder="e.g., 26.5" step="0.1" class="p-3 border rounded w-full" required>
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Diabetes Pedigree Function</label>
+            <input type="number" name="diabetes_pedigree_female" placeholder="e.g., 0.5" step="0.01" class="p-3 border rounded w-full" required>
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Age (years)</label>
+            <input type="number" name="age_female" placeholder="e.g., 35" class="p-3 border rounded w-full" required>
+        </div>
+    </div>
 
     <button type="submit" class="md:col-span-2 bg-indigo-600 text-white px-6 py-3 rounded-lg hover:bg-indigo-700">
         Predict Risk
     </button>
 
 </form>
+
+<script>
+const dashboardGender = document.getElementById('dashboardGender');
+const maleDashboardFields = document.getElementById('maleDashboardFields');
+const femaleDashboardFields = document.getElementById('femaleDashboardFields');
+
+function toggleFields(gender) {
+    const maleInputs = maleDashboardFields.querySelectorAll('input, select');
+    const femaleInputs = femaleDashboardFields.querySelectorAll('input, select');
+
+    if (gender === 'male') {
+        maleDashboardFields.classList.remove('hidden');
+        femaleDashboardFields.classList.add('hidden');
+
+        // Enable male fields, disable female fields
+        maleInputs.forEach(input => input.disabled = false);
+        femaleInputs.forEach(input => input.disabled = true);
+    } else if (gender === 'female') {
+        femaleDashboardFields.classList.remove('hidden');
+        maleDashboardFields.classList.add('hidden');
+
+        // Enable female fields, disable male fields
+        femaleInputs.forEach(input => input.disabled = false);
+        maleInputs.forEach(input => input.disabled = true);
+    } else {
+        maleDashboardFields.classList.add('hidden');
+        femaleDashboardFields.classList.add('hidden');
+
+        // Disable all fields
+        maleInputs.forEach(input => input.disabled = true);
+        femaleInputs.forEach(input => input.disabled = true);
+    }
+}
+
+dashboardGender.addEventListener('change', function() {
+    toggleFields(this.value);
+});
+
+// Initialize on page load
+toggleFields(dashboardGender.value);
+</script>
 
 {% endblock %}

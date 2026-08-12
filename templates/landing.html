@@ -1,95 +1,590 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Clinical AI Research System</title>
+    <title>SMART Healthcare - AI-Powered Diabetes Risk Prediction</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 
     <style>
-        .glass {
-            background: rgba(230, 230, 250, 0.25); /* Lavender for a soft, healthcare feel */
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            border: 1px solid rgba(147, 112, 219, 0.4); /* Medium Purple border for trust */
-            color: #6A5ACD; /* SlateBlue text for readability */
+        .medical-bg {
+            min-height: 100vh;
+            background-color: #062a55;
+            background-image:
+                linear-gradient(180deg, rgba(2, 59, 112, 0.72), rgba(10, 53, 95, 0.78)),
+                url('https://images.unsplash.com/photo-1580281657521-0aa2e173f2da?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-attachment: fixed;
+            position: relative;
+        }
+
+        .medical-bg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.14) 0%, transparent 18%),
+                radial-gradient(circle at 82% 18%, rgba(255, 255, 255, 0.08) 0%, transparent 20%),
+                linear-gradient(135deg, rgba(10, 65, 118, 0.4), rgba(4, 32, 69, 0.4));
+            pointer-events: none;
+        }
+
+        .hexagon-pattern {
+            position: absolute;
+            inset: 0;
+            background-image:
+                url('data:image/svg+xml,%3Csvg width="160" height="138" viewBox="0 0 160 138" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1"%3E%3Cpath d="M40 0h80l40 23v46l-40 23H40L0 69V23z"/%3E%3Cpath d="M120 0h80l40 23v46l-40 23H120L80 69V23z" transform="translate(-40 46)"/%3E%3C/g%3E%3C/svg%3E'),
+                url('data:image/svg+xml,%3Csvg width="260" height="260" viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="rgba(255,255,255,0.06)"%3E%3Cpath d="M130 0l104 60v120l-104 60L26 180V60z"/%3E%3C/g%3E%3C/svg%3E');
+            background-repeat: repeat, no-repeat;
+            background-position: top left, bottom right;
+            opacity: 0.65;
+            pointer-events: none;
+        }
+
+        .background-icons {
+            position: absolute;
+            inset: 0;
+            background-image:
+                url('data:image/svg+xml,%3Csvg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="2"%3E%3Cpath d="M30 0h60l30 17v36l-30 17H30L0 53V17z"/%3E%3Cpath d="M60 20v80"/%3E%3Cpath d="M20 60h80"/%3E%3Cpath d="M60 40l10 10-10 10-10-10z"/%3E%3Cpath d="M50 20h20v20H50z"/%3E%3Cpath d="M50 80h20v20H50z"/%3E%3C/g%3E%3C/svg%3E');
+            background-repeat: repeat;
+            background-size: 180px 180px;
+            opacity: 0.16;
+            pointer-events: none;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 22px 60px rgba(0, 0, 0, 0.18);
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(3, 90, 143, 0.95), rgba(21, 124, 204, 0.95));
+        }
+
+        .feature-icon {
+            background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+            box-shadow: 0 12px 32px rgba(14, 165, 233, 0.28);
+        }
+
+        .feature-icon i {
+            color: #fff;
+        }
+
+        .hero-hexagon {
+            position: absolute;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            width: 120px;
+            height: 104px;
+            clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .hero-hexagon.small {
+            width: 84px;
+            height: 72px;
+        }
+
+        .hero-hexagon.blue {
+            background: rgba(14, 165, 233, 0.18);
+        }
+
+        .hero-hexagon.green {
+            background: rgba(34, 197, 94, 0.18);
+        }
+
+        .section-bg {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background-position: center center;
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+        .section-title {
+            color: #eef2ff;
+        }
+
+        .section-text {
+            color: #c7d2fe;
+        }
+
+        .btn-primary {
+            background: #ffffff;
+            color: #0f172a;
+        }
+
+        .btn-secondary {
+            border-color: rgba(255, 255, 255, 0.6);
+            color: #ffffff;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .text-soft {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .text-muted {
+            color: rgba(226, 232, 240, 0.8);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        section {
+            scroll-margin-top: 120px;
         }
     </style>
 </head>
 
-<body class="min-h-screen bg-cover bg-center"
-      style="background-image: url('https://images.unsplash.com/photo-1588776814546-bc9a84a0c71f?auto=format&fit=crop&w=1600&q=80');">
+<body class="min-h-screen medical-bg relative">
+    <div class="hexagon-pattern"></div>
+    <div class="background-icons"></div>
 
-<!-- Bright healthcare overlay with Lavender + Sky Blue -->
-<!-- Bright purple healthcare overlay -->
-<div class="bg-gradient-to-r from-[#9370DB]/80 via-[#6A5ACD]/80 to-[#E6E6FA]/80 min-h-screen flex flex-col">
-
-
-<header class="p-6 flex justify-between items-center text-white">
-    <h1 class="text-2xl font-bold">
-        Clinical AI Research Platform
-    </h1>
-
-    <div class="space-x-4">
-        <a href="/login" class="hover:text-purple-100">Login</a>
-        <a href="/register" class="bg-purple-500 hover:bg-purple-600 px-4 py-2 rounded-lg">
-            Register
-        </a>
-    </div>
-</header>
-
-<section class="flex-grow flex items-center justify-center px-6 text-Black">
-
-    <div class="glass p-12 rounded-2xl shadow-2xl max-w-4xl text-center">
-
-        <h2 class="text-4xl font-bold mb-6">
-            AI-Powered Early Detection of Diabetes
-        </h2>
-
-        <p class="text-lg mb-10 text-black">
-            A next-generation clinical decision support system leveraging 
-            machine learning to provide real-time diabetes risk stratification, 
-            explainable AI insights, and patient-centered healthcare analytics.
-        </p>
-
-        <!-- Glass Feature Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
-
-            <div class="glass p-6 rounded-xl">
-                <h3 class="font-semibold text-xl mb-3">Risk Assessment</h3>
-                <p class="text-lg mb-10 text-black">
-                    Predict diabetes risk using advanced ensemble machine learning models.
-                </p>
+<!-- Navigation -->
+<nav class="fixed top-0 w-full z-50 bg-white/10 backdrop-blur-md border-b border-white/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center py-4">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-heartbeat text-2xl text-white"></i>
+                <h1 class="text-xl font-bold text-white">SMART Healthcare</h1>
             </div>
 
-            <div class="glass p-6 rounded-xl">
-                <h3 class="font-semibold text-xl mb-3">Explainable AI</h3>
-                <p class="text-lg mb-10 text-black">
-                    Transparent predictions powered by SHAP visual explanations.
-                </p>
+            <div class="hidden md:flex space-x-8">
+                <a href="#about" class="text-white hover:text-blue-200 transition-colors">About</a>
+                <a href="#features" class="text-white hover:text-blue-200 transition-colors">Features</a>
+                <a href="#contact" class="text-white hover:text-blue-200 transition-colors">Contact</a>
             </div>
 
-            <div class="glass p-6 rounded-xl">
-                <h3 class="font-semibold text-xl mb-3">Clinical Reports</h3>
-                <p class="text-lg mb-10 text-black">
-                    Generate downloadable PDF summaries for patients and providers.
-                </p>
+            <div class="flex space-x-4">
+                <a href="/login" class="text-white hover:text-blue-200 transition-colors">Login</a>
+                <a href="/register" class="bg-white text-blue-600 px-6 py-2 rounded-lg font-semibold hover:bg-blue-50 transition-colors">
+                    Get Started
+                </a>
             </div>
-
         </div>
-
-        <a href="/register"
-   class="bg-purple-500 hover:bg-purple-600 px-10 py-3 rounded-lg text-lg shadow-lg text-black">
-    Get Started
-</a>
-
-
     </div>
+</nav>
 
+<!-- Hero Section -->
+<section class="pt-24 pb-16 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto text-center">
+        <div class="hero-gradient rounded-3xl p-12 mb-16 glass-card relative overflow-hidden">
+            <div class="hero-hexagon blue" style="top: -30px; left: 10%;"></div>
+            <div class="hero-hexagon small" style="top: 20px; right: 10%;"></div>
+            <div class="hero-hexagon blue small" style="bottom: 10px; left: 15%;"></div>
+            <div class="hero-hexagon" style="bottom: -20px; right: 20%; opacity: 0.4;"></div>
+            <h1 class="text-5xl md:text-6xl font-bold text-white mb-6 relative z-10">
+                Diabetes Risk Prediction
+                <span class="block text-3xl md:text-4xl text-blue-200">Early Detection Saves Lives</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-blue-100 mb-8 max-w-4xl mx-auto relative z-10">
+                Take control of your health with AI-powered diabetes risk assessment.
+                Get personalized insights, prevention strategies, and clinical recommendations
+                to manage and prevent diabetes effectively.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center relative z-10">
+                <a href="/register" class="bg-white text-blue-600 px-8 py-4 rounded-xl font-bold text-lg hover:bg-blue-50 transition-all transform hover:scale-105 shadow-lg">
+                    Start Risk Assessment
+                </a>
+                <a href="#features" class="border-2 border-white text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-white hover:text-blue-600 transition-all">
+                    Learn More
+                </a>
+            </div>
+        </div>
+    </div>
 </section>
 
-<footer class="text-center p-6 text-gray-200">
-    © 2026 Clinical AI Research System
+<!-- About Section -->
+<section id="about" class="py-20 px-4 sm:px-6 lg:px-8 section-bg relative">
+    <div class="absolute inset-0 bg-cover bg-center opacity-40" style="background-image: url('https://images.unsplash.com/photo-1506629905607-0b5ab9a9e21a?auto=format&fit=crop&w=1600&q=80');"></div>
+    <div class="relative z-10">
+        <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-white mb-4">About Our Project</h2>
+            <p class="text-xl text-blue-100 max-w-3xl mx-auto">
+                SMART Healthcare represents the future of preventive medicine through intelligent data-driven healthcare solutions.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="glass-card rounded-2xl p-8">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6">Our Mission</h3>
+                <p class="text-gray-600 mb-6 leading-relaxed">
+                    To empower individuals with knowledge about their diabetes risk through advanced AI technology.
+                    We believe that early detection, combined with personalized prevention strategies,
+                    is the most effective way to combat the global diabetes epidemic.
+                </p>
+                <p class="text-gray-600 leading-relaxed">
+                    Our platform combines cutting-edge machine learning with medical expertise to provide
+                    accurate risk assessments, helping people make informed decisions about their health
+                    and take proactive steps toward diabetes prevention and management.
+                </p>
+            </div>
+
+            <div class="glass-card rounded-2xl p-8">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6">Why Choose SMART Healthcare?</h3>
+                <div class="space-y-4">
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                        <div>
+                            <h4 class="font-semibold text-gray-800">Evidence-Based</h4>
+                            <p class="text-gray-600">Built on clinical research and validated medical data</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                        <div>
+                            <h4 class="font-semibold text-gray-800">Real-Time Analysis</h4>
+                            <p class="text-gray-600">Instant risk assessment with immediate results</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                        <div>
+                            <h4 class="font-semibold text-gray-800">Privacy First</h4>
+                            <p class="text-gray-600">Your health data remains secure and confidential</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                        <div>
+                            <h4 class="font-semibold text-gray-800">Expert Support</h4>
+                            <p class="text-gray-600">Backed by medical professionals and AI specialists</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section id="features" class="py-20 px-4 sm:px-6 lg:px-8 relative">
+    <div class="absolute inset-0 bg-cover bg-center opacity-40" style="background-image: url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1600&q=80');"></div>
+    <div class="relative z-10">
+        <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-white mb-4">Advanced Features</h2>
+            <p class="text-xl text-blue-100 max-w-3xl mx-auto">
+                Comprehensive healthcare analytics powered by state-of-the-art machine learning technology.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Feature 1 -->
+            <div class="glass-card rounded-2xl p-8 text-center group hover:transform hover:scale-105 transition-all">
+                <div class="feature-icon w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-brain text-2xl text-white"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Blood Sugar Monitoring</h3>
+                <p class="text-gray-600 leading-relaxed">
+                    Advanced algorithms analyze glucose levels, BMI, family history, and lifestyle factors
+                    to provide comprehensive diabetes risk assessment with clinical accuracy.
+                </p>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="glass-card rounded-2xl p-8 text-center group hover:transform hover:scale-105 transition-all">
+                <div class="feature-icon w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-chart-line text-2xl text-white"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Prevention Strategies</h3>
+                <p class="text-gray-600 leading-relaxed">
+                    Receive personalized lifestyle recommendations, dietary guidance, and exercise plans
+                    tailored to your risk level and health profile for effective diabetes prevention.
+                </p>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="glass-card rounded-2xl p-8 text-center group hover:transform hover:scale-105 transition-all">
+                <div class="feature-icon w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-file-medical text-2xl text-white"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Diabetes Management</h3>
+                <p class="text-gray-600 leading-relaxed">
+                    Generate detailed health reports with medication tracking, blood sugar logs,
+                    and progress monitoring to help manage diabetes effectively with professional guidance.
+                </p>
+            </div>
+
+            <!-- Feature 4 -->
+            <div class="glass-card rounded-2xl p-8 text-center group hover:transform hover:scale-105 transition-all">
+                <div class="feature-icon w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-user-shield text-2xl text-white"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Secure & Private</h3>
+                <p class="text-gray-600 leading-relaxed">
+                    Enterprise-grade security ensures your health data remains confidential
+                    and protected with advanced encryption protocols.
+                </p>
+            </div>
+
+            <!-- Feature 5 -->
+            <div class="glass-card rounded-2xl p-8 text-center group hover:transform hover:scale-105 transition-all">
+                <div class="feature-icon w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-clock text-2xl text-white"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Real-Time Analysis</h3>
+                <p class="text-gray-600 leading-relaxed">
+                    Instant risk assessment with immediate results and personalized
+                    recommendations based on your unique health profile.
+                </p>
+            </div>
+
+            <!-- Feature 6 -->
+            <div class="glass-card rounded-2xl p-8 text-center group hover:transform hover:scale-105 transition-all">
+                <div class="feature-icon w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-users text-2xl text-white"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Multi-User Support</h3>
+                <p class="text-gray-600 leading-relaxed">
+                    Separate dashboards for patients, doctors, and administrators
+                    with role-based access and personalized experiences.
+                </p>
+            </div>
+        </div>
+    </div>
+    </div>
+</section>
+
+<!-- Statistics Section -->
+<section class="py-20 px-4 sm:px-6 lg:px-8 section-bg">
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-white mb-4">Diabetes Impact</h2>
+            <p class="text-xl text-blue-100">Fighting the global diabetes epidemic with technology</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="glass-card rounded-2xl p-8 text-center">
+                <div class="text-4xl font-bold text-blue-600 mb-2">537M</div>
+                <p class="text-gray-600">People with Diabetes Worldwide</p>
+            </div>
+            <div class="glass-card rounded-2xl p-8 text-center">
+                <div class="text-4xl font-bold text-blue-600 mb-2">95%</div>
+                <p class="text-gray-600">Early Detection Success Rate</p>
+            </div>
+            <div class="glass-card rounded-2xl p-8 text-center">
+                <div class="text-4xl font-bold text-blue-600 mb-2">50K+</div>
+                <p class="text-gray-600">Risk Assessments Completed</p>
+            </div>
+            <div class="glass-card rounded-2xl p-8 text-center">
+                <div class="text-4xl font-bold text-blue-600 mb-2">80%</div>
+                <p class="text-gray-600">Prevention Success Rate</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 relative">
+    <div class="absolute inset-0 bg-cover bg-center opacity-40" style="background-image: url('https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&w=1600&q=80');"></div>
+    <div class="relative z-10">
+        <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-white mb-4">Get In Touch</h2>
+            <p class="text-xl text-blue-100 max-w-3xl mx-auto">
+                Have questions about our platform? We're here to help you take control of your health.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Contact Info -->
+            <div class="glass-card rounded-2xl p-8">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6">Contact Information</h3>
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <i class="fas fa-envelope text-blue-600"></i>
+                        <div>
+                            <p class="font-semibold text-gray-800">Email</p>
+                            <p class="text-gray-600">support@smarthealthcare.ai</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <i class="fas fa-phone text-blue-600"></i>
+                        <div>
+                            <p class="font-semibold text-gray-800">Phone</p>
+                            <p class="text-gray-600">+1 (555) 123-4567</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <i class="fas fa-map-marker-alt text-blue-600"></i>
+                        <div>
+                            <p class="font-semibold text-gray-800">Address</p>
+                            <p class="text-gray-600">123 Health Tech Blvd<br>San Francisco, CA 94105</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="glass-card rounded-2xl p-8">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6">Quick Links</h3>
+                <div class="space-y-3">
+                    <a href="/login" class="block text-blue-600 hover:text-blue-800 transition-colors">
+                        <i class="fas fa-sign-in-alt mr-2"></i>Patient Login
+                    </a>
+                    <a href="/register" class="block text-blue-600 hover:text-blue-800 transition-colors">
+                        <i class="fas fa-user-plus mr-2"></i>Register Account
+                    </a>
+                    <a href="/admin" class="block text-blue-600 hover:text-blue-800 transition-colors">
+                        <i class="fas fa-cog mr-2"></i>Admin Portal
+                    </a>
+                    <a href="#features" class="block text-blue-600 hover:text-blue-800 transition-colors">
+                        <i class="fas fa-star mr-2"></i>Platform Features
+                    </a>
+                </div>
+            </div>
+
+            <!-- Social Links -->
+            <div class="glass-card rounded-2xl p-8">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6">Follow Us</h3>
+                <p class="text-gray-600 mb-6">Stay updated with the latest in AI healthcare innovation.</p>
+                <div class="flex space-x-4">
+                    <a href="#" class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-white hover:bg-blue-700 transition-colors">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-white hover:bg-blue-700 transition-colors">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="#" class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-white hover:bg-blue-700 transition-colors">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="#" class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-white hover:bg-blue-700 transition-colors">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-gray-900 text-white py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div>
+                <div class="flex items-center space-x-2 mb-4">
+                    <i class="fas fa-heartbeat text-2xl text-blue-400"></i>
+                    <h3 class="text-xl font-bold">SMART Healthcare</h3>
+                </div>
+                <p class="text-gray-400">
+                    Empowering diabetes prevention and management through AI-driven healthcare solutions.
+                    Early detection, personalized care, and better health outcomes for everyone.
+                </p>
+            </div>
+
+            <div>
+                <h4 class="text-lg font-semibold mb-4">Platform</h4>
+                <ul class="space-y-2 text-gray-400">
+                    <li><a href="#features" class="hover:text-white transition-colors">Features</a></li>
+                    <li><a href="#about" class="hover:text-white transition-colors">About</a></li>
+                    <li><a href="/login" class="hover:text-white transition-colors">Login</a></li>
+                    <li><a href="/register" class="hover:text-white transition-colors">Register</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-lg font-semibold mb-4">Support</h4>
+                <ul class="space-y-2 text-gray-400">
+                    <li><a href="#contact" class="hover:text-white transition-colors">Contact Us</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Help Center</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Terms of Service</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-lg font-semibold mb-4">Research</h4>
+                <ul class="space-y-2 text-gray-400">
+                    <li><a href="#" class="hover:text-white transition-colors">Clinical Studies</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Publications</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">API Documentation</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Research Partners</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+            <p>&copy; 2026 SMART Healthcare. All rights reserved. | Powered by AI for Better Health</p>
+        </div>
+    </div>
 </footer>
 
-</div>
+<!-- Scroll to Top Button -->
+<button id="scrollToTop" class="fixed bottom-8 right-8 bg-blue-600 text-white w-12 h-12 rounded-full shadow-lg hover:bg-blue-700 transition-colors hidden">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+<script>
+    // Smooth scrolling for navigation links
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const targetId = this.getAttribute('href');
+                const target = document.querySelector(targetId);
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    });
+
+    // Scroll to top button
+    const scrollToTopBtn = document.getElementById('scrollToTop');
+    window.addEventListener('scroll', () => {
+        if (window.pageYOffset > 300) {
+            scrollToTopBtn.classList.remove('hidden');
+        } else {
+            scrollToTopBtn.classList.add('hidden');
+        }
+    });
+
+    scrollToTopBtn.addEventListener('click', () => {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+
+    // Add animation on scroll
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, observerOptions);
+
+    // Apply animations to feature cards and sections
+    document.querySelectorAll('.glass-card, .section-bg').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(20px)';
+        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(el);
+    });
+</script>
+
 </body>
 </html>

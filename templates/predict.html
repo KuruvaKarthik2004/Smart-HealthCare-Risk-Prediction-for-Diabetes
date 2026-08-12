@@ -4,27 +4,154 @@
 <h1 class="text-2xl font-bold mb-6">Diabetes Risk Assessment</h1>
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
     <form method="POST" action="/predict"
-       class="grid grid-cols-2 gap-4 bg-white p-8 rounded-xl shadow">
-     <input name="Pregnancies" placeholder="Pregnancies"
-         class="p-3 text-lg border rounded">
-     <input name="Glucose" placeholder="Glucose"
-         class="p-3 text-lg border rounded">
-     <input name="BloodPressure" placeholder="Blood Pressure"
-         class="p-3 text-lg border rounded">
-     <input name="SkinThickness" placeholder="Skin Thickness"
-         class="p-3 text-lg border rounded">
-     <input name="Insulin" placeholder="Insulin"
-         class="p-3 text-lg border rounded">
-     <input name="BMI" placeholder="BMI"
-         class="p-3 text-lg border rounded">
-     <input name="DiabetesPedigreeFunction" placeholder="DPF"
-         class="p-3 text-lg border rounded col-span-2">
-     <input name="Age" placeholder="Age"
-         class="p-3 text-lg border rounded col-span-2">
+       class="grid grid-cols-2 gap-4 bg-white p-8 rounded-xl shadow" id="predictionForm">
+     
+     <!-- Gender Selection -->
+     <div class="col-span-2 mb-4">
+         <label class="block text-sm font-medium text-gray-700 mb-2">Gender</label>
+         <select name="gender" id="gender" class="w-full p-3 text-lg border rounded" required>
+             <option value="">Select Gender</option>
+             <option value="male">Male</option>
+             <option value="female">Female</option>
+         </select>
+     </div>
+
+     <!-- Male Fields -->
+     <div id="maleFields" class="hidden col-span-2 space-y-4">
+         <div>
+             <label class="block text-sm font-medium text-gray-700 mb-1">Glucose Level (mg/dL)</label>
+             <input name="glucose_male" placeholder="e.g., 120" type="number" step="0.1"
+                 class="p-3 text-lg border rounded w-full" required>
+         </div>
+         <div>
+             <label class="block text-sm font-medium text-gray-700 mb-1">Blood Pressure (mmHg)</label>
+             <input name="blood_pressure_male" placeholder="e.g., 120" type="number" step="0.1"
+                 class="p-3 text-lg border rounded w-full" required>
+         </div>
+         <div>
+             <label class="block text-sm font-medium text-gray-700 mb-1">BMI (kg/m²)</label>
+             <input name="bmi_male" placeholder="e.g., 25.5" type="number" step="0.1"
+                 class="p-3 text-lg border rounded w-full" required>
+         </div>
+         <div>
+             <label class="block text-sm font-medium text-gray-700 mb-1">Insulin Level (μU/mL)</label>
+             <input name="insulin_male" placeholder="e.g., 100" type="number" step="0.1"
+                 class="p-3 text-lg border rounded w-full" required>
+         </div>
+         <div>
+             <label class="block text-sm font-medium text-gray-700 mb-1">Skin Thickness (mm)</label>
+             <input name="skin_thickness_male" placeholder="e.g., 25" type="number" step="0.1"
+                 class="p-3 text-lg border rounded w-full" required>
+         </div>
+         <div>
+             <label class="block text-sm font-medium text-gray-700 mb-1">Family History of Diabetes</label>
+             <select name="family_history_male" class="p-3 text-lg border rounded w-full" required>
+                 <option value="">Select</option>
+                 <option value="no">No</option>
+                 <option value="yes">Yes</option>
+             </select>
+         </div>
+         <div>
+             <label class="block text-sm font-medium text-gray-700 mb-1">Age (years)</label>
+             <input name="age_male" placeholder="e.g., 45" type="number"
+                 class="p-3 text-lg border rounded w-full" required>
+         </div>
+         <div>
+             <label class="block text-sm font-medium text-gray-700 mb-1">Lifestyle Factors (optional)</label>
+             <textarea name="lifestyle_male" placeholder="e.g., smoking: yes, alcohol: occasional, exercise: 3x/week" 
+                 class="p-3 text-lg border rounded w-full" rows="3"></textarea>
+         </div>
+     </div>
+
+     <!-- Female Fields -->
+     <div id="femaleFields" class="hidden col-span-2 space-y-4">
+         <div>
+             <label class="block text-sm font-medium text-gray-700 mb-1">Number of Pregnancies</label>
+             <input name="pregnancies_female" placeholder="e.g., 2" type="number"
+                 class="p-3 text-lg border rounded w-full" required>
+         </div>
+         <div>
+             <label class="block text-sm font-medium text-gray-700 mb-1">Glucose Level (mg/dL)</label>
+             <input name="glucose_female" placeholder="e.g., 110" type="number" step="0.1"
+                 class="p-3 text-lg border rounded w-full" required>
+         </div>
+         <div>
+             <label class="block text-sm font-medium text-gray-700 mb-1">Blood Pressure (mmHg)</label>
+             <input name="blood_pressure_female" placeholder="e.g., 120" type="number" step="0.1"
+                 class="p-3 text-lg border rounded w-full" required>
+         </div>
+         <div>
+             <label class="block text-sm font-medium text-gray-700 mb-1">Skin Thickness (mm)</label>
+             <input name="skin_thickness_female" placeholder="e.g., 22" type="number" step="0.1"
+                 class="p-3 text-lg border rounded w-full" required>
+         </div>
+         <div>
+             <label class="block text-sm font-medium text-gray-700 mb-1">Insulin Level (μU/mL)</label>
+             <input name="insulin_female" placeholder="e.g., 90" type="number" step="0.1"
+                 class="p-3 text-lg border rounded w-full" required>
+         </div>
+         <div>
+             <label class="block text-sm font-medium text-gray-700 mb-1">BMI (kg/m²)</label>
+             <input name="bmi_female" placeholder="e.g., 26.5" type="number" step="0.1"
+                 class="p-3 text-lg border rounded w-full" required>
+         </div>
+         <div>
+             <label class="block text-sm font-medium text-gray-700 mb-1">Diabetes Pedigree Function</label>
+             <input name="diabetes_pedigree_female" placeholder="e.g., 0.5" type="number" step="0.01"
+                 class="p-3 text-lg border rounded w-full" required>
+         </div>
+         <div>
+             <label class="block text-sm font-medium text-gray-700 mb-1">Age (years)</label>
+             <input name="age_female" placeholder="e.g., 35" type="number"
+                 class="p-3 text-lg border rounded w-full" required>
+         </div>
+     </div>
+
      <button type="submit"
           class="col-span-2 bg-indigo-600 text-white p-3 rounded-lg mt-4 hover:bg-indigo-700">
          Predict Risk
      </button>
     </form>
+
+<script>
+const genderSelect = document.getElementById('gender');
+const maleFields = document.getElementById('maleFields');
+const femaleFields = document.getElementById('femaleFields');
+
+function toggleFields(gender) {
+    const maleInputs = maleFields.querySelectorAll('input, select, textarea');
+    const femaleInputs = femaleFields.querySelectorAll('input, select');
+
+    if (gender === 'male') {
+        maleFields.classList.remove('hidden');
+        femaleFields.classList.add('hidden');
+
+        // Enable male fields, disable female fields
+        maleInputs.forEach(input => input.disabled = false);
+        femaleInputs.forEach(input => input.disabled = true);
+    } else if (gender === 'female') {
+        femaleFields.classList.remove('hidden');
+        maleFields.classList.add('hidden');
+
+        // Enable female fields, disable male fields
+        femaleInputs.forEach(input => input.disabled = false);
+        maleInputs.forEach(input => input.disabled = true);
+    } else {
+        maleFields.classList.add('hidden');
+        femaleFields.classList.add('hidden');
+
+        // Disable all fields
+        maleInputs.forEach(input => input.disabled = true);
+        femaleInputs.forEach(input => input.disabled = true);
+    }
+}
+
+genderSelect.addEventListener('change', function() {
+    toggleFields(this.value);
+});
+
+// Initialize on page load
+toggleFields(genderSelect.value);
+</script>
 
 {% endblock %}
