@@ -23,3 +23,4 @@ Notes:
 
 GitHub:
 https://github.com/Hrushik10/SMART-HEALTHCARE-REAL-TIME-RISK-PREDICTION-FOR-DIABETES
+https://smart-healthcare-risk-prediction-for-23mh.onrender.com
